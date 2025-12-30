@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stopwatch</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: Arial, sans-serif;
+        }
+
+        .box {
+            background-color: #ffffff;
+            padding: 40px 30px;
+            width: 320px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #333;
+            letter-spacing: 1px;
+        }
+
+        #time {
+            font-size: 42px;
+            margin-bottom: 30px;
+            color: #222;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 0;
+            margin: 0 5px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .start {
+            background-color: #28a745;
+        }
+
+        .stop {
+            background-color: #dc3545;
+        }
+
+        .reset {
+            background-color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Stopwatch</h1>
+    <div id="time">00:00:00</div>
+
+    <div class="buttons">
+        <button class="start" onclick="start()">Start</button>
+        <button class="stop" onclick="stopTimer()">Stop</button>
+        <button class="reset" onclick="reset()">Reset</button>
+    </div>
+</div>
+
+<script>
+let h = 0, m = 0, s = 0;
+let timer = null;
+
+function update() {
+    document.getElementById("time").innerText =
+        (h<10?"0"+h:h) + ":" +
+        (m<10?"0"+m:m) + ":" +
+        (s<10?"0"+s:s);
+}
+
+function start() {
+    if (timer !== null) return;
+    timer = setInterval(function() {
+        s++;
+        if (s === 60) { s = 0; m++; }
+        if (m === 60) { m = 0; h++; }
+        update();
+    }, 1000);
+}
+
+function stopTimer() {
+    clearInterval(timer);
+    timer = null;
+}
+
+function reset() {
+    stopTimer();
+    h = 0; m = 0; s = 0;
+    update();
+}
+</script>
+
+</body>
+</html>
